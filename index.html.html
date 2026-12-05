@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#070b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ProTech Executive — نظام الإدارة المالية والعهدة والفواتير</title>
+  <link id="pwaManifestLink" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif; }
+    .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scroll::-webkit-scrollbar-thumb { background-color: #94a3b8; border-radius: 9999px; }
+    body.dark-mode { background-color: #070b14; color: #e2e8f0; }
+    body.dark-mode .lux-card { background-color: #0f172a; border-color: #1e293b; color: #f1f5f9; }
+    body.dark-mode .lux-sub { color: #94a3b8; }
+    body.dark-mode .lux-input { background-color: #1e293b; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .lux-thead { background-color: #1e293b; color: #cbd5e1; border-color: #334155; }
+    body.dark-mode .lux-row:hover { background-color: #1e293b80; }
+    @media print {
+      body * { visibility: hidden !important; }
+      #printableArea, #printableArea * { visibility: visible !important; }
+      #printableArea { position: fixed; inset: 0; background: #fff; color: #0f172a; padding: 28px; z-index: 9999; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 antialiased min-h-screen flex flex-col lg:flex-row transition-colors duration-200">
+
+  <!-- شريط الجوال العلوي -->
+  <header class="lg:hidden bg-slate-950 text-white px-4 py-3 flex items-center justify-between sticky top-0 z-40 border-b border-slate-800/80">
+    <div class="flex items-center gap-2.5">
+      <div id="mobileLogoSlot" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 via-cyan-400 to-emerald-500 text-slate-950 flex items-center justify-center font-black shadow overflow-hidden"></div>
+      <div>
+        <div class="font-black text-sm leading-tight tracking-wide">ProTech</div>
+        <div class="text-[10px] text-amber-300 font-bold">Executive Finance</div>
+      </div>
+    </div>
+    <button id="btnMobileMenu" type="button" class="px-3 py-1.5 rounded-xl bg-slate-800 text-xs font-bold">القائمة ☰</button>
+  </header>
+
+  <!-- القائمة الجانبية الفاخرة -->
+  <aside id="sidebar" class="hidden lg:flex lg:w-72 bg-[#070b14] text-slate-100 flex-col justify-between shrink-0 fixed lg:sticky top-0 right-0 h-screen z-50 w-72 shadow-2xl border-l border-slate-800/80 overflow-y-auto custom-scroll">
+    <div>
+      <!-- الهوية والشعار -->
+      <div class="p-5 border-b border-slate-800/80 flex items-center justify-between bg-gradient-to-b from-slate-900/70 to-transparent">
+        <div class="flex items-center gap-3">
+          <div id="sidebarLogoSlot" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 via-cyan-400 to-emerald-500 text-slate-950 flex items-center justify-center shadow-[0_0_25px_rgba(34,211,238,0.28)] overflow-hidden"></div>
+          <div>
+            <div id="sideBrandTitle" class="font-black text-lg text-white leading-tight tracking-tight">ProTech</div>
+            <div class="text-[11px] text-amber-300/90 font-bold">النظام المالي التنفيذي</div>
+          </div>
+        </div>
+        <button id="btnCloseMobileMenu" type="button" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <!-- التنقل -->
+      <nav class="p-3 space-y-1.5">
+        <button type="button" data-nav="dashboard" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-gradient-to-l from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-lg shadow-emerald-900/30">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
+          <span>لوحة المتابعة الشاملة</span>
+        </button>
+        <button type="button" data-nav="company" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" /></svg>
+          <span>عهدة الشركة (السيارة والقطع)</span>
+        </button>
+        <button type="button" data-nav="income" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+          <span>مصادر الدخل (الراتب والإضافي)</span>
+        </button>
+        <button type="button" data-nav="debts" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" /></svg>
+          <span>الديون (لي وعليّ)</span>
+        </button>
+        <button type="button" data-nav="invoices" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" /></svg>
+          <span>الفواتير والمطالبات</span>
+        </button>
+        <button type="button" data-nav="settings" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+          <span>الإعدادات والشعار والنسخ</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="p-4 border-t border-slate-800/80 space-y-2.5">
+      <button id="btnPrintExecutiveSummary" type="button" class="w-full py-2.5 rounded-xl bg-gradient-to-l from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-950 text-xs font-black transition shadow">
+        تقرير مالي شامل للطباعة
+      </button>
+      <button id="btnInstallPwa" type="button" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-extrabold transition">
+        تثبيت التطبيق على الهاتف (PWA)
+      </button>
+      <div class="grid grid-cols-2 gap-1.5">
+        <button id="btnExportJson" type="button" class="text-[11px] font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 py-2 rounded-lg transition">حفظ JSON</button>
+        <label class="text-[11px] font-bold bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 py-2 rounded-lg transition text-center cursor-pointer">
+          استرجاع JSON
+          <input id="inputImportJson" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </aside>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 p-4 md:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6">
+    <!-- الترويسة + البحث الشامل + مبدّل الوضع الليلي -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 id="pageTitle" class="text-2xl font-black">لوحة المتابعة الشاملة</h1>
+        <p id="pageSubtitle" class="text-sm lux-sub text-slate-500">تتبّع مصاريف السيارة وقطع الإنترنت، الراتب والدخل الإضافي، الديون لك وعليك، والفواتير</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <input id="globalSearchInput" type="text" placeholder="بحث سريع في كل السجلات..." class="lux-input px-3.5 py-2 text-xs rounded-xl border border-slate-200 bg-white w-48 focus:outline-none focus:ring-2 focus:ring-cyan-500" />
+        <button id="btnToggleTheme" type="button" class="lux-card px-3 py-2 text-xs font-bold rounded-xl border border-slate-200 bg-white shadow-sm hover:border-cyan-400 transition">
+          الوضع الليلي
+        </button>
+        <span id="saveStatusBadge" class="text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl">محفوظ محلياً ✓</span>
+        <span id="todayDateBadge" class="lux-card text-xs font-bold bg-white border border-slate-200 px-3.5 py-2 rounded-xl shadow-sm"></span>
+      </div>
+    </div>
+
+    <!-- نتائج البحث الفوري (تظهر عند الكتابة فقط) -->
+    <div id="globalSearchResultsBox" class="hidden lux-card bg-white rounded-2xl border border-cyan-400 p-4 shadow-lg space-y-2">
+      <div class="flex justify-between items-center"><span class="text-xs font-extrabold text-cyan-600">نتائج البحث الفوري</span><button id="btnClearGlobalSearch" type="button" class="text-xs text-rose-500 font-bold">إغلاق</button></div>
+      <div id="globalSearchList" class="divide-y divide-slate-100 text-xs"></div>
+    </div>
+
+    <!-- 1. لوحة المتابعة الشاملة -->
+    <section id="view-dashboard" class="view-section space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="bg-gradient-to-br from-slate-950 via-slate-900 to-cyan-950 text-white rounded-2xl p-5 shadow-xl border border-cyan-500/30">
+          <div class="text-xs font-bold text-cyan-300 mb-1">مستحق لي عند الشركة</div>
+          <div id="kpiCompanyOwed" class="text-2xl font-black text-white">0.00</div>
+          <div id="kpiCompanyBreakdown" class="text-[11px] text-slate-300 mt-1.5">سيارة: 0 | قطع: 0</div>
+        </div>
+
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-emerald-500 shadow-sm">
+          <div class="text-xs font-bold lux-sub text-slate-500 mb-1">إجمالي الدخل</div>
+          <div id="kpiTotalIncome" class="text-2xl font-black text-emerald-500">0.00</div>
+          <div id="kpiIncomeBreakdown" class="text-[11px] lux-sub text-slate-400 mt-1.5">راتب: 0 | إضافي: 0</div>
+        </div>
+
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-blue-500 shadow-sm">
+          <div class="text-xs font-bold lux-sub text-slate-500 mb-1">ديون لي عند الناس</div>
+          <div id="kpiOwedToMe" class="text-2xl font-black text-blue-500">0.00</div>
+          <div id="kpiOwedToMeNote" class="text-[11px] lux-sub text-slate-400 mt-1.5">تم تحصيله: 0</div>
+        </div>
+
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-rose-500 shadow-sm">
+          <div class="text-xs font-bold lux-sub text-slate-500 mb-1">ديون عليّ للغير</div>
+          <div id="kpiRemainingDebt" class="text-2xl font-black text-rose-500">0.00</div>
+          <div id="kpiPaidDebtNote" class="text-[11px] lux-sub text-slate-400 mt-1.5">المسدّد: 0</div>
+        </div>
+
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200 border-t-4 border-t-amber-500 shadow-sm">
+          <div class="text-xs font-bold lux-sub text-slate-500 mb-1">صافي السيولة بيدك</div>
+          <div id="kpiNetCash" class="text-2xl font-black text-amber-500">0.00</div>
+          <div class="text-[11px] lux-sub text-slate-400 mt-1.5">النقد المتاح فعلياً</div>
+        </div>
+      </div>
+
+      <!-- أزرار الإجراءات السريعة -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+        <button type="button" data-open-expense="car" class="lux-card bg-white hover:border-amber-400 hover:shadow-md border border-slate-200 rounded-2xl p-3.5 text-center transition space-y-1">
+          <div class="text-xs font-extrabold text-amber-500">+ مصروف سيارة</div>
+          <div class="text-[10px] lux-sub text-slate-400">من حسابي للشركة</div>
+        </button>
+        <button type="button" data-open-expense="parts" class="lux-card bg-white hover:border-cyan-400 hover:shadow-md border border-slate-200 rounded-2xl p-3.5 text-center transition space-y-1">
+          <div class="text-xs font-extrabold text-cyan-500">+ شراء قطعة نت</div>
+          <div class="text-[10px] lux-sub text-slate-400">من حسابي للشركة</div>
+        </button>
+        <button type="button" id="btnQuickSettle" class="lux-card bg-white hover:border-emerald-400 hover:shadow-md border border-slate-200 rounded-2xl p-3.5 text-center transition space-y-1">
+          <div class="text-xs font-extrabold text-emerald-500">✓ استلام من الشركة</div>
+          <div class="text-[10px] lux-sub text-slate-400">تسوية العهدة</div>
+        </button>
+        <button type="button" id="btnQuickIncome" class="lux-card bg-white hover:border-teal-400 hover:shadow-md border border-slate-200 rounded-2xl p-3.5 text-center transition space-y-1">
+          <div class="text-xs font-extrabold text-teal-500">+ تسجيل دخل</div>
+          <div class="text-[10px] lux-sub text-slate-400">راتب / صيانة / بيع</div>
+        </button>
+        <button type="button" id="btnQuickDebtPay" class="lux-card bg-white hover:border-rose-400 hover:shadow-md border border-slate-200 rounded-2xl p-3.5 text-center transition space-y-1">
+          <div class="text-xs font-extrabold text-rose-500">⇄ سداد / تحصيل دين</div>
+          <div class="text-[10px] lux-sub text-slate-400">لك أو عليك</div>
+        </button>
+        <button type="button" id="btnQuickInvoice" class="bg-gradient-to-l from-slate-900 to-slate-800 hover:from-slate-800 hover:to-slate-700 text-white rounded-2xl p-3.5 text-center transition space-y-1 shadow-lg border border-amber-500/30">
+          <div class="text-xs font-extrabold text-amber-300">+ فاتورة جديدة</div>
+          <div class="text-[10px] text-slate-300">بشعار ProTech</div>
+        </button>
+      </div>
+
+      <!-- الرسوم البيانية -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 lux-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-extrabold mb-3">تحليل الدخل والمصاريف والديون</h3>
+          <div class="relative h-72"><canvas id="mainOverviewChart"></canvas></div>
+        </div>
+        <div class="lg:col-span-5 lux-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <h3 class="text-base font-extrabold mb-3">تفصيل مصاريف الشركة (سيارة مقابل قطع)</h3>
+          <div class="relative h-72"><canvas id="companySplitChart"></canvas></div>
+        </div>
+      </div>
+
+      <!-- أحدث الحركات -->
+      <div class="lux-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-5 py-4 border-b border-slate-200/60 flex items-center justify-between">
+          <h3 class="text-base font-extrabold">أحدث الحركات المالية</h3>
+          <span class="text-xs lux-sub text-slate-400">مرتّبة من الأحدث</span>
+        </div>
+        <div id="recentActivityFeed" class="divide-y divide-slate-200/50"></div>
+      </div>
+    </section>
+
+    <!-- 2. عهدة الشركة -->
+    <section id="view-company" class="view-section hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <div class="lux-card bg-white rounded-2xl p-4 border border-slate-200"><div class="text-xs lux-sub text-slate-500 font-bold">مصاريف السيارة</div><div id="compCarTotal" class="text-xl font-black text-amber-500 mt-1">0.00</div></div>
+        <div class="lux-card bg-white rounded-2xl p-4 border border-slate-200"><div class="text-xs lux-sub text-slate-500 font-bold">شراء قطع الإنترنت</div><div id="compPartsTotal" class="text-xl font-black text-cyan-500 mt-1">0.00</div></div>
+        <div class="lux-card bg-white rounded-2xl p-4 border border-slate-200"><div class="text-xs lux-sub text-slate-500 font-bold">المستلم من الشركة</div><div id="compReceivedTotal" class="text-xl font-black text-emerald-500 mt-1">0.00</div></div>
+        <div class="bg-slate-900 text-white rounded-2xl p-4 border border-cyan-500/30"><div class="text-xs text-cyan-300 font-bold">المتبقي لك عند الشركة</div><div id="compNetOwed" class="text-xl font-black mt-1">0.00</div></div>
+      </div>
+
+      <div class="lux-card bg-white rounded-2xl p-4 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+        <select id="filterCompCat" class="lux-input px-3 py-2 text-sm rounded-xl border border-slate-300">
+          <option value="all">الكل (سيارة + قطع + استلام)</option>
+          <option value="car">مصاريف السيارة فقط</option>
+          <option value="parts">قطع الإنترنت فقط</option>
+          <option value="settlement">المبالغ المستلمة من الشركة</option>
+        </select>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" id="btnPrintCompanyClaim" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 text-xs font-bold border border-amber-500/30">طباعة كشف مطالبة للشركة</button>
+          <button type="button" data-open-expense="car" class="px-3.5 py-2 rounded-xl bg-amber-500 text-white text-xs font-bold">+ مصروف سيارة</button>
+          <button type="button" data-open-expense="parts" class="px-3.5 py-2 rounded-xl bg-cyan-600 text-white text-xs font-bold">+ شراء قطعة</button>
+          <button type="button" id="btnCompSettle2" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">استلام دفعة</button>
+        </div>
+      </div>
+
+      <div class="lux-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="lux-thead bg-slate-50 text-slate-600 border-b">
+            <tr><th class="px-4 py-3">التاريخ</th><th class="px-4 py-3">البند</th><th class="px-4 py-3">التفاصيل</th><th class="px-4 py-3">المبلغ</th><th class="px-4 py-3">إجراءات</th></tr>
+          </thead>
+          <tbody id="companyTableBody" class="divide-y divide-slate-200/50"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. مصادر الدخل -->
+    <section id="view-income" class="view-section hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200"><div class="text-xs font-bold lux-sub text-slate-500">إجمالي الرواتب</div><div id="incSalaryTotal" class="text-2xl font-black text-emerald-500 mt-1">0.00</div></div>
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200"><div class="text-xs font-bold lux-sub text-slate-500">دخل الصيانة الخاصة</div><div id="incMaintTotal" class="text-2xl font-black text-blue-500 mt-1">0.00</div></div>
+        <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200"><div class="text-xs font-bold lux-sub text-slate-500">دخل بيع قطع الإنترنت</div><div id="incSalesTotal" class="text-2xl font-black text-indigo-500 mt-1">0.00</div></div>
+      </div>
+
+      <div class="lux-card flex justify-between items-center bg-white p-4 rounded-2xl border border-slate-200">
+        <select id="filterIncomeSource" class="lux-input px-3 py-2 text-sm rounded-xl border border-slate-300">
+          <option value="all">جميع مصادر الدخل</option>
+          <option value="salary">الراتب الشهري</option>
+          <option value="maintenance">صيانة خاصة</option>
+          <option value="part_sale">بيع قطعة إنترنت</option>
+        </select>
+        <button id="btnAddIncomeView" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-sm font-bold">+ تسجيل دخل جديد</button>
+      </div>
+
+      <div class="lux-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="lux-thead bg-slate-50 text-slate-600 border-b">
+            <tr><th class="px-4 py-3">التاريخ</th><th class="px-4 py-3">المصدر</th><th class="px-4 py-3">البيان / العميل</th><th class="px-4 py-3">المبلغ</th><th class="px-4 py-3">إجراءات</th></tr>
+          </thead>
+          <tbody id="incomeTableBody" class="divide-y divide-slate-200/50"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. الديون -->
+    <section id="view-debts" class="view-section hidden space-y-5">
+      <div class="lux-card flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+        <select id="filterDebtDirection" class="lux-input px-3 py-2 text-sm rounded-xl border border-slate-300">
+          <option value="all">جميع الديون (لي وعليّ)</option>
+          <option value="owed_to_me">ديون لي عند الناس</option>
+          <option value="owed_by_me">ديون عليّ للغير</option>
+        </select>
+        <div class="flex gap-2">
+          <button id="btnOpenDebtPayModal" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">سداد / تحصيل دفعة</button>
+          <button id="btnOpenNewDebtModal" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+ إضافة دين (لي أو عليّ)</button>
+        </div>
+      </div>
+
+      <div id="debtsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="lux-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <div class="px-5 py-3.5 border-b font-extrabold text-sm">سجل دفعات السداد والتحصيل</div>
+        <table class="w-full text-sm text-right">
+          <thead class="lux-thead bg-slate-50 text-slate-600 border-b">
+            <tr><th class="px-4 py-3">التاريخ</th><th class="px-4 py-3">الشخص / الجهة</th><th class="px-4 py-3">النوع والمصدر</th><th class="px-4 py-3">المبلغ</th><th class="px-4 py-3">حذف</th></tr>
+          </thead>
+          <tbody id="debtPaymentsBody" class="divide-y divide-slate-200/50"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. الفواتير -->
+    <section id="view-invoices" class="view-section hidden space-y-5">
+      <div class="lux-card flex flex-wrap justify-between items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200">
+        <div class="text-sm font-bold">أصدر وعدّل واطبع فواتير الصيانة أو بيع القطع بشعار ProTech مع دعم الخصم.</div>
+        <button id="btnOpenNewInvoiceModal" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-amber-300 text-sm font-bold border border-amber-500/30">+ إنشاء فاتورة</button>
+      </div>
+
+      <div class="lux-card bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+        <table class="w-full text-sm text-right">
+          <thead class="lux-thead bg-slate-50 text-slate-600 border-b">
+            <tr><th class="px-4 py-3">رقم الفاتورة</th><th class="px-4 py-3">التاريخ</th><th class="px-4 py-3">العميل / الجهة</th><th class="px-4 py-3">النوع</th><th class="px-4 py-3">الإجمالي</th><th class="px-4 py-3">إجراءات</th></tr>
+          </thead>
+          <tbody id="invoicesTableBody" class="divide-y divide-slate-200/50"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. الإعدادات -->
+    <section id="view-settings" class="view-section hidden space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="lux-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold border-b pb-2">هوية الشركة والشعار (ProTech)</h3>
+          <form id="formSettings" class="space-y-3 text-sm">
+            <div><label class="block text-xs font-bold mb-1">اسم شركتك (يظهر على الفواتير)</label><input id="setOwnerName" type="text" required class="lux-input w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+            <div><label class="block text-xs font-bold mb-1">اسم شركة الـ WiFi (للمطالبات)</label><input id="setCompanyName" type="text" required class="lux-input w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+            <div><label class="block text-xs font-bold mb-1">العملة</label><input id="setCurrency" type="text" required class="lux-input w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+            <div>
+              <label class="block text-xs font-bold mb-1">تخصيص صورة الشعار (الافتراضي شعار ProTech)</label>
+              <div class="flex items-center gap-2">
+                <input id="inputCustomLogo" type="file" accept="image/*" class="text-xs w-full" />
+                <button id="btnResetLogo" type="button" class="text-xs text-rose-500 font-bold shrink-0">استعادة الافتراضي</button>
+              </div>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 text-white font-bold">حفظ الإعدادات</button>
+          </form>
+        </div>
+        <div class="lux-card bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-4">
+          <h3 class="text-lg font-extrabold border-b pb-2">إدارة البيانات المحلية</h3>
+          <p class="text-xs lux-sub text-slate-600 leading-relaxed">جميع بياناتك مخزنة داخل جهازك فقط ولا تغادره. احرص على تنزيل نسخة احتياطية JSON دورياً.</p>
+          <div class="flex flex-wrap gap-2">
+            <button id="btnExportCsvAll" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">تصدير Excel / CSV</button>
+            <button id="btnResetAll" type="button" class="px-4 py-2 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-bold">تصفير كافة البيانات</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- النوافذ المنبثقة -->
+  <div id="modalCompExpense" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 id="compModalTitle" class="text-lg font-extrabold">تسجيل مصروف عهدة على الشركة</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formCompExpense" class="space-y-3 text-sm">
+        <input type="hidden" id="compEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">الفئة</label><select id="compCat" class="w-full px-3 py-2 rounded-xl border border-slate-300"><option value="car">مصروف سيارة</option><option value="parts">شراء قطعة إنترنت</option><option value="settlement">استلام من الشركة</option></select></div>
+          <div><label class="block text-xs font-bold mb-1">التاريخ</label><input id="compDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">التفاصيل</label><input id="compDesc" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">المبلغ</label><input id="compAmount" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-cyan-600 text-white font-bold">حفظ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalSettle" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="text-lg font-extrabold text-emerald-700">استلام دفعة من شركة WiFi</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formSettle" class="space-y-3 text-sm">
+        <div><label class="block text-xs font-bold mb-1">التاريخ</label><input id="settleDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">المبلغ المستلم</label><input id="settleAmount" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">ملاحظة</label><input id="settleNote" type="text" placeholder="تسوية مصاريف الشهر" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold">تسجيل الاستلام</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalIncome" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 id="incModalTitle" class="text-lg font-extrabold">تسجيل دخل جديد</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formIncome" class="space-y-3 text-sm">
+        <input type="hidden" id="incEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">مصدر الدخل</label><select id="incSource" class="w-full px-3 py-2 rounded-xl border border-slate-300"><option value="salary">الراتب الشهري</option><option value="maintenance">صيانة خاصة</option><option value="part_sale">بيع قطعة إنترنت</option></select></div>
+          <div><label class="block text-xs font-bold mb-1">التاريخ</label><input id="incDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">البيان / اسم الشخص</label><input id="incNote" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">المبلغ</label><input id="incAmount" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold">حفظ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalNewDebt" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 id="debtModalTitle" class="text-lg font-extrabold">إضافة دين (لي أو عليّ)</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formNewDebt" class="space-y-3 text-sm">
+        <input type="hidden" id="debtEditId" />
+        <div><label class="block text-xs font-bold mb-1">نوع الدين</label><select id="debtDirection" class="w-full px-3 py-2 rounded-xl border border-slate-300"><option value="owed_to_me">دين لي عند الناس (مستحق لي)</option><option value="owed_by_me">دين عليّ للغير (مستحق عليّ)</option></select></div>
+        <div><label class="block text-xs font-bold mb-1">اسم الشخص / الجهة</label><input id="debtCreditor" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">إجمالي مبلغ الدين</label><input id="debtTotal" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div><label class="block text-xs font-bold mb-1">ملاحظة</label><input id="debtNote" type="text" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white font-bold">حفظ</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalDebtPay" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="text-lg font-extrabold">تسجيل سداد أو تحصيل دين</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formDebtPay" class="space-y-3 text-sm">
+        <div><label class="block text-xs font-bold mb-1">اختر الدين</label><select id="payDebtId" required class="w-full px-3 py-2 rounded-xl border border-slate-300"></select></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div id="paySourceWrap"><label class="block text-xs font-bold mb-1">مصدر السداد</label><select id="paySource" class="w-full px-3 py-2 rounded-xl border border-slate-300"><option value="salary">من الراتب</option><option value="extra">من الدخل الإضافي</option></select></div>
+          <div><label class="block text-xs font-bold mb-1">التاريخ</label><input id="payDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div><label class="block text-xs font-bold mb-1">المبلغ</label><input id="payAmount" type="number" step="0.01" min="0.01" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold">تأكيد</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalNewInvoice" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 id="invModalTitle" class="text-lg font-extrabold">إنشاء فاتورة جديدة</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <form id="formNewInvoice" class="space-y-3 text-sm">
+        <input type="hidden" id="invEditId" />
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-bold mb-1">نوع الفاتورة</label><select id="invType" class="w-full px-3 py-2 rounded-xl border border-slate-300"><option value="صيانة / خدمة">فاتورة صيانة</option><option value="بيع قطعة إنترنت">فاتورة بيع قطعة</option><option value="مطالبة شركة">فاتورة مطالبة للشركة</option></select></div>
+          <div><label class="block text-xs font-bold mb-1">التاريخ</label><input id="invDate" type="date" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div class="grid grid-cols-3 gap-3">
+          <div class="col-span-2"><label class="block text-xs font-bold mb-1">اسم العميل / الجهة</label><input id="invClient" type="text" required class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+          <div><label class="block text-xs font-bold mb-1">خصم</label><input id="invDiscount" type="number" min="0" step="0.01" value="0" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div class="space-y-2">
+          <div class="flex justify-between items-center"><span class="text-xs font-bold">بنود الفاتورة</span><button id="btnAddInvRow" type="button" class="text-xs font-bold text-blue-600">+ أضف بنداً</button></div>
+          <div id="invRowsContainer" class="space-y-2 max-h-44 overflow-y-auto"></div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border">إلغاء</button><button type="submit" class="px-5 py-2 rounded-xl bg-slate-900 text-white font-bold">حفظ وفتح للطباعة</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="modalPrint" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div id="printableArea" class="bg-white text-slate-900 rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+      <div id="printBody" class="space-y-4 text-sm"></div>
+      <div class="flex justify-end gap-2 pt-3 border-t no-print">
+        <button type="button" class="close-modal px-4 py-2 rounded-xl border text-sm">إغلاق</button>
+        <button id="btnPrintExec" type="button" class="px-5 py-2 rounded-xl bg-slate-900 text-amber-300 font-bold text-sm">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalPwa" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-4">
+      <div class="flex justify-between items-center border-b pb-3"><h3 class="text-lg font-extrabold">تثبيت التطبيق على هاتفك</h3><button type="button" class="close-modal text-slate-400">✕</button></div>
+      <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+        <div class="p-3 rounded-xl bg-slate-50 border"><strong>أندرويد (Chrome):</strong> افتح الرابط واضغط القائمة (⋮) ثم <strong>«تثبيت التطبيق»</strong>.</div>
+        <div class="p-3 rounded-xl bg-slate-50 border"><strong>آيفون (Safari):</strong> اضغط زر المشاركة ثم <strong>«إضافة إلى الصفحة الرئيسية»</strong>.</div>
+        <button id="btnNativeInstallTrigger" type="button" class="hidden w-full py-2.5 rounded-xl bg-blue-600 text-white font-bold text-sm">تثبيت مباشر الآن</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modalConfirmReset" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
+    <div class="bg-white text-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <h3 class="text-lg font-bold text-rose-700">تأكيد تصفير البيانات</h3>
+      <p class="text-sm text-slate-600">سيتم مسح جميع السجلات والفواتير المحفوظة محلياً. هل أنت متأكد؟</p>
+      <div class="flex justify-end gap-2"><button type="button" class="close-modal px-4 py-2 rounded-xl border text-sm">إلغاء</button><button id="btnConfirmReset" type="button" class="px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm">نعم، صفّر</button></div>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-5 left-5 z-50 bg-slate-900 text-amber-300 border border-amber-500/30 text-sm font-bold px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    (function () {
+      try {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="40" fill="#070b14"/><text x="96" y="122" font-family="sans-serif" font-size="92" font-weight="bold" text-anchor="middle" fill="#22d3ee">P</text></svg>`;
+        const manifest = { name: 'ProTech Executive Finance', short_name: 'ProTech', start_url: '.', display: 'standalone', background_color: '#070b14', theme_color: '#070b14', icons: [{ src: 'data:image/svg+xml;base64,' + btoa(svg), sizes: '192x192', type: 'image/svg+xml' }] };
+        document.getElementById('pwaManifestLink').href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+      } catch (e) {}
+    })();
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('btnNativeInstallTrigger').classList.remove('hidden'); });
+    document.getElementById('btnNativeInstallTrigger').addEventListener('click', async () => { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById('modalPwa').classList.add('hidden'); });
+    document.getElementById('btnInstallPwa').addEventListener('click', () => document.getElementById('modalPwa').classList.remove('hidden'));
+
+    const DEFAULT_LOGO_SVG = `<svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" /></svg>`;
+
+    const STORAGE_KEY = 'protech_wifi_personal_v2';
+    function getDefaultData() {
+      return {
+        settings: { ownerName: 'ProTech', companyName: 'شركة WiFi للإنترنت', currency: '$', logoDataUrl: '', darkMode: false },
+        companyLogs: [
+          { id: 'c1', cat: 'car', date: '2026-12-01', desc: 'تعبئة بنزين للسيارة', amount: 45 },
+          { id: 'c2', cat: 'parts', date: '2026-12-02', desc: 'شراء 3 راوترات TP-Link للتركيب', amount: 120 },
+          { id: 'c3', cat: 'car', date: '2026-12-03', desc: 'تغيير زيت وفلاتر السيارة', amount: 35 }
+        ],
+        incomes: [
+          { id: 'i1', source: 'salary', date: '2026-12-01', note: 'راتب شهر نوفمبر', amount: 600 },
+          { id: 'i2', source: 'maintenance', date: '2026-12-03', note: 'صيانة شبكة منزلية - أبو خالد', amount: 50 },
+          { id: 'i3', source: 'part_sale', date: '2026-12-04', note: 'بيع مقوي إشارة WiFi', amount: 35 }
+        ],
+        debts: [
+          { id: 'd1', direction: 'owed_by_me', creditor: 'أبو عمر (سلفة شخصية)', total: 400, note: 'سداد على دفعات' },
+          { id: 'd2', direction: 'owed_to_me', creditor: 'مازن (تمديد وراوتر)', total: 180, note: 'دين لي عنده' }
+        ],
+        debtPayments: [
+          { id: 'dp1', debtId: 'd1', source: 'salary', date: '2026-12-02', amount: 100 },
+          { id: 'dp2', debtId: 'd2', source: 'collect', date: '2026-12-04', amount: 50 }
+        ],
+        invoices: [
+          { id: 'inv1', number: 'INV-101', date: '2026-12-03', client: 'أبو خالد', type: 'صيانة / خدمة', discount: 0, items: [{ desc: 'تمديد كابل وضبط راوتر', qty: 1, price: 50 }] }
+        ]
+      };
+    }
+
+    let db = loadDB();
+    let mainChart = null, splitChart = null;
+
+    const IDB_NAME = 'ProTechFinanceIDB', IDB_STORE = 'state';
+    function openIDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) return reject();
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => { if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE); };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    async function saveToIDB(data) {
+      try {
+        const idb = await openIDB();
+        const tx = idb.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(data, STORAGE_KEY);
+      } catch (e) {}
+    }
+    async function hydrateFromIDB() {
+      try {
+        const idb = await openIDB();
+        const tx = idb.transaction(IDB_STORE, 'readonly');
+        const req = tx.objectStore(IDB_STORE).get(STORAGE_KEY);
+        req.onsuccess = () => {
+          if (req.result && Array.isArray(req.result.companyLogs)) {
+            const hasLocal = !!localStorage.getItem(STORAGE_KEY);
+            if (!hasLocal) { db = req.result; renderAll(); }
+          }
+        };
+      } catch (e) {}
+    }
+
+    function loadDB() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) { const p = JSON.parse(raw); if (p && Array.isArray(p.companyLogs)) return p; }
+      } catch (e) {}
+      return getDefaultData();
+    }
+    function saveDB() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); } catch (e) {}
+      saveToIDB(db);
+      const badge = document.getElementById('saveStatusBadge');
+      if (badge) { badge.textContent = 'تم الحفظ تلقائياً ✓'; }
+    }
+    function showToast(m) { const el = document.getElementById('toast'); el.textContent = m; el.classList.remove('hidden'); setTimeout(() => el.classList.add('hidden'), 2600); }
+    function fmt(v) { return Number(v || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + (db.settings.currency || '$'); }
+    function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function getLogoHtml() { return db.settings.logoDataUrl ? `<img src="${db.settings.logoDataUrl}" alt="ProTech Logo" class="w-full h-full object-cover" />` : DEFAULT_LOGO_SVG; }
+
+    function applyTheme() {
+      const dark = Boolean(db.settings.darkMode);
+      document.body.classList.toggle('dark-mode', dark);
+      document.getElementById('btnToggleTheme').textContent = dark ? 'الوضع النهاري' : 'الوضع الليلي';
+    }
+    document.getElementById('btnToggleTheme').addEventListener('click', () => {
+      db.settings.darkMode = !db.settings.darkMode;
+      saveDB(); applyTheme();
+    });
+
+    function calcStats() {
+      const carTotal = db.companyLogs.filter(x => x.cat === 'car').reduce((s, x) => s + Number(x.amount), 0);
+      const partsTotal = db.companyLogs.filter(x => x.cat === 'parts').reduce((s, x) => s + Number(x.amount), 0);
+      const receivedTotal = db.companyLogs.filter(x => x.cat === 'settlement').reduce((s, x) => s + Number(x.amount), 0);
+      const companyOwed = Math.max(0, (carTotal + partsTotal) - receivedTotal);
+
+      const salaryTotal = db.incomes.filter(x => x.source === 'salary').reduce((s, x) => s + Number(x.amount), 0);
+      const maintTotal = db.incomes.filter(x => x.source === 'maintenance').reduce((s, x) => s + Number(x.amount), 0);
+      const salesTotal = db.incomes.filter(x => x.source === 'part_sale').reduce((s, x) => s + Number(x.amount), 0);
+      const totalIncome = salaryTotal + maintTotal + salesTotal;
+
+      const byMeDebts = db.debts.filter(d => (d.direction || 'owed_by_me') === 'owed_by_me');
+      const toMeDebts = db.debts.filter(d => d.direction === 'owed_to_me');
+
+      const paidByMe = db.debtPayments.filter(p => byMeDebts.some(d => d.id === p.debtId)).reduce((s, p) => s + Number(p.amount), 0);
+      const collectedToMe = db.debtPayments.filter(p => toMeDebts.some(d => d.id === p.debtId)).reduce((s, p) => s + Number(p.amount), 0);
+
+      const remainingDebtOnMe = Math.max(0, byMeDebts.reduce((s, d) => s + Number(d.total), 0) - paidByMe);
+      const remainingOwedToMe = Math.max(0, toMeDebts.reduce((s, d) => s + Number(d.total), 0) - collectedToMe);
+
+      const netCash = totalIncome + collectedToMe - paidByMe - (carTotal + partsTotal) + receivedTotal;
+      return { carTotal, partsTotal, receivedTotal, companyOwed, salaryTotal, maintTotal, salesTotal, totalIncome, paidByMe, collectedToMe, remainingDebtOnMe, remainingOwedToMe, netCash };
+    }
+
+    function renderAll() {
+      applyTheme();
+      const st = calcStats();
+      document.getElementById('sideBrandTitle').textContent = db.settings.ownerName;
+      document.getElementById('sidebarLogoSlot').innerHTML = getLogoHtml();
+      document.getElementById('mobileLogoSlot').innerHTML = getLogoHtml();
+
+      document.getElementById('kpiCompanyOwed').textContent = fmt(st.companyOwed);
+      document.getElementById('kpiCompanyBreakdown').textContent = `سيارة: ${fmt(st.carTotal)} | قطع: ${fmt(st.partsTotal)}`;
+      document.getElementById('kpiTotalIncome').textContent = fmt(st.totalIncome);
+      document.getElementById('kpiIncomeBreakdown').textContent = `راتب: ${fmt(st.salaryTotal)} | إضافي: ${fmt(st.maintTotal + st.salesTotal)}`;
+      document.getElementById('kpiOwedToMe').textContent = fmt(st.remainingOwedToMe);
+      document.getElementById('kpiOwedToMeNote').textContent = `تم تحصيله: ${fmt(st.collectedToMe)}`;
+      document.getElementById('kpiRemainingDebt').textContent = fmt(st.remainingDebtOnMe);
+      document.getElementById('kpiPaidDebtNote').textContent = `المسدّد: ${fmt(st.paidByMe)}`;
+      document.getElementById('kpiNetCash').textContent = fmt(st.netCash);
+
+      document.getElementById('compCarTotal').textContent = fmt(st.carTotal);
+      document.getElementById('compPartsTotal').textContent = fmt(st.partsTotal);
+      document.getElementById('compReceivedTotal').textContent = fmt(st.receivedTotal);
+      document.getElementById('compNetOwed').textContent = fmt(st.companyOwed);
+      renderCompanyTable();
+
+      document.getElementById('incSalaryTotal').textContent = fmt(st.salaryTotal);
+      document.getElementById('incMaintTotal').textContent = fmt(st.maintTotal);
+      document.getElementById('incSalesTotal').textContent = fmt(st.salesTotal);
+      renderIncomeTable();
+
+      renderDebts();
+      renderInvoices();
+      renderFeed();
+      renderCharts(st);
+
+      document.getElementById('setOwnerName').value = db.settings.ownerName;
+      document.getElementById('setCompanyName').value = db.settings.companyName;
+      document.getElementById('setCurrency').value = db.settings.currency;
+    }
+
+    function renderCharts(st) {
+      const c1 = document.getElementById('mainOverviewChart').getContext('2d');
+      if (mainChart) mainChart.destroy();
+      mainChart = new Chart(c1, {
+        type: 'bar',
+        data: {
+          labels: ['الراتب', 'صيانة وبيع', 'مصاريف الشركة', 'ديون لي', 'ديون عليّ'],
+          datasets: [{ label: 'المبلغ', data: [st.salaryTotal, st.maintTotal + st.salesTotal, st.carTotal + st.partsTotal, st.remainingOwedToMe, st.remainingDebtOnMe], backgroundColor: ['#10b981', '#06b6d4', '#f59e0b', '#3b82f6', '#f43f5e'], borderRadius: 8 }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+      });
+
+      const c2 = document.getElementById('companySplitChart').getContext('2d');
+      if (splitChart) splitChart.destroy();
+      splitChart = new Chart(c2, {
+        type: 'doughnut',
+        data: {
+          labels: ['مصاريف السيارة', 'شراء قطع الإنترنت', 'المستلم من الشركة'],
+          datasets: [{ data: [st.carTotal, st.partsTotal, st.receivedTotal], backgroundColor: ['#f59e0b', '#06b6d4', '#10b981'] }]
+        },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+      });
+    }
+
+    function renderFeed() {
+      const items = [
+        ...db.companyLogs.map(x => ({ date: x.date, title: x.desc, tag: x.cat === 'car' ? 'مصروف سيارة' : (x.cat === 'parts' ? 'شراء قطعة' : 'استلام من الشركة'), amt: x.amount, cls: x.cat === 'settlement' ? 'text-emerald-500' : 'text-amber-500' })),
+        ...db.incomes.map(x => ({ date: x.date, title: x.note, tag: x.source === 'salary' ? 'راتب' : (x.source === 'maintenance' ? 'صيانة' : 'بيع قطعة'), amt: x.amount, cls: 'text-emerald-500' })),
+        ...db.debtPayments.map(x => { const d = db.debts.find(dd => dd.id === x.debtId); return { date: x.date, title: `${d?.direction === 'owed_to_me' ? 'تحصيل من' : 'سداد لـ'}: ${d?.creditor || '—'}`, tag: x.source === 'collect' ? 'تحصيل دين' : (x.source === 'salary' ? 'من الراتب' : 'من الإضافي'), amt: x.amount, cls: d?.direction === 'owed_to_me' ? 'text-blue-500' : 'text-rose-500' }; })
+      ].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+
+      document.getElementById('recentActivityFeed').innerHTML = items.map(i => `
+        <div class="lux-row px-5 py-3 flex items-center justify-between">
+          <div><div class="text-sm font-bold">${esc(i.title)}</div><div class="text-xs lux-sub text-slate-400">${i.tag} • ${i.date}</div></div>
+          <div class="text-sm font-black ${i.cls}">${fmt(i.amt)}</div>
+        </div>`).join('') || '<div class="p-8 text-center text-sm lux-sub text-slate-400">لا توجد حركات بعد.</div>';
+    }
+
+    function renderCompanyTable() {
+      const f = document.getElementById('filterCompCat').value;
+      const list = [...db.companyLogs].sort((a, b) => b.date.localeCompare(a.date)).filter(x => f === 'all' || x.cat === f);
+      const badgeMap = { car: ['مصروف سيارة', 'bg-amber-50 text-amber-700'], parts: ['قطعة إنترنت', 'bg-cyan-50 text-cyan-700'], settlement: ['استلام من الشركة', 'bg-emerald-50 text-emerald-700'] };
+      document.getElementById('companyTableBody').innerHTML = list.map(x => `
+        <tr class="lux-row"><td class="px-4 py-3 lux-sub text-slate-500">${x.date}</td><td class="px-4 py-3"><span class="text-xs font-bold px-2.5 py-1 rounded-lg ${badgeMap[x.cat][1]}">${badgeMap[x.cat][0]}</span></td><td class="px-4 py-3 font-semibold">${esc(x.desc)}</td><td class="px-4 py-3 font-extrabold">${fmt(x.amount)}</td><td class="px-4 py-3 flex gap-2"><button type="button" data-edit-comp="${x.id}" class="text-xs text-blue-500 font-bold">تعديل</button><button type="button" data-del-comp="${x.id}" class="text-xs text-rose-500 font-bold">حذف</button></td></tr>`).join('') || '<tr><td colspan="5" class="p-8 text-center lux-sub text-slate-400">لا توجد سجلات.</td></tr>';
+    }
+
+    function renderIncomeTable() {
+      const f = document.getElementById('filterIncomeSource').value;
+      const list = [...db.incomes].sort((a, b) => b.date.localeCompare(a.date)).filter(x => f === 'all' || x.source === f);
+      const map = { salary: 'الراتب الشهري', maintenance: 'صيانة خاصة', part_sale: 'بيع قطعة إنترنت' };
+      document.getElementById('incomeTableBody').innerHTML = list.map(x => `
+        <tr class="lux-row"><td class="px-4 py-3 lux-sub text-slate-500">${x.date}</td><td class="px-4 py-3 font-bold text-emerald-500">${map[x.source]}</td><td class="px-4 py-3">${esc(x.note)}</td><td class="px-4 py-3 font-extrabold">${fmt(x.amount)}</td><td class="px-4 py-3 flex gap-2"><button type="button" data-edit-inc="${x.id}" class="text-xs text-blue-500 font-bold">تعديل</button><button type="button" data-del-inc="${x.id}" class="text-xs text-rose-500 font-bold">حذف</button></td></tr>`).join('') || '<tr><td colspan="5" class="p-8 text-center lux-sub text-slate-400">لا توجد سجلات.</td></tr>';
+    }
+
+    function renderDebts() {
+      const dirFilter = document.getElementById('filterDebtDirection').value;
+      const list = db.debts.filter(d => dirFilter === 'all' || (d.direction || 'owed_by_me') === dirFilter);
+      document.getElementById('debtsCardsGrid').innerHTML = list.map(d => {
+        const isToMe = d.direction === 'owed_to_me';
+        const paid = db.debtPayments.filter(p => p.debtId === d.id).reduce((s, p) => s + Number(p.amount), 0);
+        const rem = Math.max(0, Number(d.total) - paid);
+        const pct = Math.min(100, Math.round((paid / Number(d.total || 1)) * 100));
+        return `
+          <div class="lux-card bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
+            <div class="flex justify-between items-start">
+              <div>
+                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full ${isToMe ? 'bg-blue-50 text-blue-700' : 'bg-rose-50 text-rose-700'}">${isToMe ? 'دين لي عنده' : 'دين عليّ له'}</span>
+                <h4 class="font-extrabold mt-1">${esc(d.creditor)}</h4>
+                <p class="text-xs lux-sub text-slate-400">${esc(d.note || '')}</p>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" data-edit-debt="${d.id}" class="text-xs text-blue-500 font-bold">تعديل</button>
+                <button type="button" data-del-debt="${d.id}" class="text-xs text-rose-500 font-bold">حذف</button>
+              </div>
+            </div>
+            <div class="w-full bg-slate-200/50 rounded-full h-2 overflow-hidden"><div class="${isToMe ? 'bg-blue-500' : 'bg-emerald-500'} h-2" style="width:${pct}%"></div></div>
+            <div class="flex justify-between text-xs"><span class="lux-sub text-slate-500">المتبقي: <strong class="${isToMe ? 'text-blue-500' : 'text-rose-500'}">${fmt(rem)}</strong></span><span class="lux-sub text-slate-500">من أصل: ${fmt(d.total)}</span></div>
+            <button type="button" data-pay-debt="${d.id}" class="w-full py-2 rounded-xl text-xs font-extrabold ${isToMe ? 'bg-blue-600 hover:bg-blue-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'} transition">
+              ${isToMe ? 'تحصيل دفعة من المدين' : 'سداد دفعة من الدين'}
+            </button>
+          </div>`;
+      }).join('') || '<div class="col-span-full lux-card bg-white p-8 rounded-2xl border text-center lux-sub text-slate-400">لا توجد ديون مسجلة.</div>';
+
+      document.getElementById('debtPaymentsBody').innerHTML = [...db.debtPayments].sort((a, b) => b.date.localeCompare(a.date)).map(p => {
+        const d = db.debts.find(x => x.id === p.debtId);
+        const label = p.source === 'collect' ? 'تحصيل من مدين' : (p.source === 'salary' ? 'سداد من الراتب' : 'سداد من الإضافي');
+        const cls = p.source === 'collect' ? 'bg-blue-50 text-blue-700' : (p.source === 'salary' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700');
+        return `<tr class="lux-row"><td class="px-4 py-3 lux-sub text-slate-500">${p.date}</td><td class="px-4 py-3 font-bold">${esc(d?.creditor || 'محذوف')}</td><td class="px-4 py-3"><span class="text-xs font-bold px-2 py-0.5 rounded-full ${cls}">${label}</span></td><td class="px-4 py-3 font-extrabold">${fmt(p.amount)}</td><td class="px-4 py-3"><button type="button" data-del-dpay="${p.id}" class="text-xs text-rose-500 font-bold">حذف</button></td></tr>`;
+      }).join('') || '<tr><td colspan="5" class="p-8 text-center lux-sub text-slate-400">لا توجد دفعات.</td></tr>';
+    }
+
+    function renderInvoices() {
+      document.getElementById('invoicesTableBody').innerHTML = [...db.invoices].sort((a, b) => b.date.localeCompare(a.date)).map(inv => {
+        const sub = inv.items.reduce((s, i) => s + Number(i.qty) * Number(i.price), 0);
+        const total = Math.max(0, sub - Number(inv.discount || 0));
+        return `<tr class="lux-row"><td class="px-4 py-3 font-bold">${esc(inv.number)}</td><td class="px-4 py-3 lux-sub text-slate-500">${inv.date}</td><td class="px-4 py-3 font-semibold">${esc(inv.client)}</td><td class="px-4 py-3">${esc(inv.type)}</td><td class="px-4 py-3 font-extrabold">${fmt(total)}</td><td class="px-4 py-3 flex gap-2"><button type="button" data-print-inv="${inv.id}" class="text-xs text-emerald-500 font-bold">طباعة</button><button type="button" data-edit-inv="${inv.id}" class="text-xs text-blue-500 font-bold">تعديل</button><button type="button" data-del-inv="${inv.id}" class="text-xs text-rose-500 font-bold">حذف</button></td></tr>`;
+      }).join('') || '<tr><td colspan="6" class="p-8 text-center lux-sub text-slate-400">لا توجد فواتير بعد.</td></tr>';
+    }
+
+    function openPrintInvoice(invId) {
+      const inv = db.invoices.find(x => x.id === invId);
+      if (!inv) return;
+      const sub = inv.items.reduce((s, i) => s + Number(i.qty) * Number(i.price), 0);
+      const disc = Number(inv.discount || 0);
+      const total = Math.max(0, sub - disc);
+      document.getElementById('printBody').innerHTML = `
+        <div class="flex justify-between items-center border-b-2 border-slate-900 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-950 text-cyan-400 flex items-center justify-center overflow-hidden">${getLogoHtml()}</div>
+            <div><div class="text-xl font-black text-slate-900">${esc(db.settings.ownerName)}</div><div class="text-xs text-slate-500">${esc(inv.type)}</div></div>
+          </div>
+          <div class="text-left"><div class="font-black text-slate-900">${esc(inv.number)}</div><div class="text-xs text-slate-500">${inv.date}</div></div>
+        </div>
+        <div class="bg-slate-50 p-3 rounded-xl text-xs"><strong>العميل / الجهة:</strong> ${esc(inv.client)}</div>
+        <table class="w-full text-xs text-right border-collapse">
+          <thead><tr class="border-b text-slate-500"><th class="py-2">البند</th><th class="py-2">الكمية</th><th class="py-2">السعر</th><th class="py-2">المجموع</th></tr></thead>
+          <tbody>${inv.items.map(i => `<tr class="border-b"><td class="py-2 font-bold">${esc(i.desc)}</td><td class="py-2">${i.qty}</td><td class="py-2">${fmt(i.price)}</td><td class="py-2 font-bold">${fmt(i.qty * i.price)}</td></tr>`).join('')}</tbody>
+        </table>
+        <div class="flex justify-between items-center pt-2">
+          <div class="space-y-1">
+            ${disc > 0 ? `<div class="text-xs text-slate-500">المجموع: ${fmt(sub)} | الخصم: ${fmt(disc)}</div>` : ''}
+            <div class="text-xs text-slate-500">الإجمالي المطلوب</div>
+            <div class="text-2xl font-black text-emerald-700">${fmt(total)}</div>
+          </div>
+          <svg class="w-14 h-14 border p-1 rounded-lg" viewBox="0 0 24 24" fill="currentColor"><path d="M3 3h7v7H3V3zm2 2v3h3V5H5zm9-2h7v7h-7V3zm2 2v3h3V5h-3zM3 14h7v7H3v-7zm2 2v3h3v-3H5zm9-2h2v2h-2v-2zm2 2h2v2h-2v-2zm2-2h3v3h-3v-3zm-4 4h2v3h-2v-3zm3 1h4v2h-4v-2z"/></svg>
+        </div>`;
+      document.getElementById('modalPrint').classList.remove('hidden');
+    }
+
+    function openCompanyClaimPrint() {
+      const st = calcStats();
+      const pendingLogs = db.companyLogs.filter(x => x.cat !== 'settlement');
+      document.getElementById('printBody').innerHTML = `
+        <div class="flex justify-between items-center border-b-2 border-slate-900 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-950 text-cyan-400 flex items-center justify-center overflow-hidden">${getLogoHtml()}</div>
+            <div><div class="text-xl font-black text-slate-900">${esc(db.settings.ownerName)}</div><div class="text-xs text-slate-500">كشف مطالبة عهدة ومصاريف إلى: ${esc(db.settings.companyName)}</div></div>
+          </div>
+          <div class="text-left text-xs text-slate-500">${new Date().toISOString().slice(0, 10)}</div>
+        </div>
+        <table class="w-full text-xs text-right border-collapse">
+          <thead><tr class="border-b text-slate-500"><th class="py-2">التاريخ</th><th class="py-2">النوع</th><th class="py-2">البيان</th><th class="py-2">المبلغ</th></tr></thead>
+          <tbody>${pendingLogs.map(x => `<tr class="border-b"><td class="py-2">${x.date}</td><td class="py-2">${x.cat === 'car' ? 'سيارة' : 'قطع نت'}</td><td class="py-2 font-bold">${esc(x.desc)}</td><td class="py-2 font-bold">${fmt(x.amount)}</td></tr>`).join('')}</tbody>
+        </table>
+        <div class="bg-slate-50 p-3 rounded-xl space-y-1 text-xs">
+          <div class="flex justify-between"><span>إجمالي المصروفات والمشتريات:</span><strong>${fmt(st.carTotal + st.partsTotal)}</strong></div>
+          <div class="flex justify-between"><span>المبالغ المستلمة سابقاً:</span><strong>${fmt(st.receivedTotal)}</strong></div>
+          <div class="flex justify-between text-base font-black text-emerald-700 pt-1 border-t"><span>صافي المستحق للاستلام:</span><span>${fmt(st.companyOwed)}</span></div>
+        </div>`;
+      document.getElementById('modalPrint').classList.remove('hidden');
+    }
+
+    function openExecutiveSummaryPrint() {
+      const st = calcStats();
+      document.getElementById('printBody').innerHTML = `
+        <div class="flex justify-between items-center border-b-2 border-slate-900 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-slate-950 text-cyan-400 flex items-center justify-center overflow-hidden">${getLogoHtml()}</div>
+            <div><div class="text-xl font-black text-slate-900">التقرير المالي الشامل — ${esc(db.settings.ownerName)}</div><div class="text-xs text-slate-500">ملخص العهدة والدخل والديون</div></div>
+          </div>
+          <div class="text-left text-xs text-slate-500">${new Date().toISOString().slice(0, 10)}</div>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50"><div>مستحق لي عند الشركة</div><strong class="text-base text-slate-900">${fmt(st.companyOwed)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><div>إجمالي الدخل (راتب + إضافي)</div><strong class="text-base text-emerald-700">${fmt(st.totalIncome)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><div>ديون لي عند الناس</div><strong class="text-base text-blue-700">${fmt(st.remainingOwedToMe)}</strong></div>
+          <div class="p-3 rounded-xl bg-slate-50"><div>ديون عليّ للغير</div><strong class="text-base text-rose-700">${fmt(st.remainingDebtOnMe)}</strong></div>
+        </div>
+        <div class="p-4 rounded-xl bg-slate-900 text-white flex justify-between items-center">
+          <span class="font-bold">صافي السيولة المتاحة بيدك الآن</span>
+          <span class="text-xl font-black text-amber-300">${fmt(st.netCash)}</span>
+        </div>`;
+      document.getElementById('modalPrint').classList.remove('hidden');
+    }
+    document.getElementById('btnPrintExecutiveSummary').addEventListener('click', openExecutiveSummaryPrint);
+
+    // Global Search
+    document.getElementById('globalSearchInput').addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      const box = document.getElementById('globalSearchResultsBox');
+      if (!q) { box.classList.add('hidden'); return; }
+      const hits = [
+        ...db.companyLogs.filter(x => x.desc.toLowerCase().includes(q)).map(x => `عهدة شركة: ${x.desc} (${fmt(x.amount)})`),
+        ...db.incomes.filter(x => x.note.toLowerCase().includes(q)).map(x => `دخل: ${x.note} (${fmt(x.amount)})`),
+        ...db.debts.filter(x => x.creditor.toLowerCase().includes(q)).map(x => `دين: ${x.creditor} (${fmt(x.total)})`),
+        ...db.invoices.filter(x => x.client.toLowerCase().includes(q) || x.number.toLowerCase().includes(q)).map(x => `فاتورة ${x.number}: ${x.client}`)
+      ];
+      document.getElementById('globalSearchList').innerHTML = hits.length ? hits.map(h => `<div class="py-1.5 font-semibold">${esc(h)}</div>`).join('') : '<div class="py-2 text-slate-400">لا توجد نتائج مطابقة</div>';
+      box.classList.remove('hidden');
+    });
+    document.getElementById('btnClearGlobalSearch').addEventListener('click', () => {
+      document.getElementById('globalSearchInput').value = '';
+      document.getElementById('globalSearchResultsBox').classList.add('hidden');
+    });
+
+    // Navigation & Modals
+    const TITLES = {
+      dashboard: ['لوحة المتابعة الشاملة', 'تتبّع مصاريف السيارة وقطع الإنترنت، الراتب والدخل الإضافي، الديون لك وعليك، والفواتير'],
+      company: ['عهدة الشركة (السيارة والقطع)', 'كل ما دفعته من حسابك لصالح الشركة والمبالغ المستلمة'],
+      income: ['مصادر الدخل', 'الراتب الشهري ودخل الصيانة الخاصة ومبيعات قطع الإنترنت'],
+      debts: ['الديون (لي وعليّ)', 'إدارة الديون التي لك عند الناس والتي عليك، مع سجل السداد والتحصيل'],
+      invoices: ['الفواتير والمطالبات', 'إنشاء وتعديل وطباعة الفواتير بشعار ProTech مع دعم الخصم'],
+      settings: ['الإعدادات والشعار والنسخ', 'تخصيص اسم شركتك وشعارها والعملة وحفظ بياناتك محلياً']
+    };
+
+    function switchView(v) {
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${v}`).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = b.dataset.nav === v
+          ? 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition bg-gradient-to-l from-emerald-600 via-teal-600 to-cyan-600 text-white shadow-lg shadow-emerald-900/30'
+          : 'nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold transition text-slate-300 hover:bg-slate-900 hover:text-white';
+      });
+      document.getElementById('pageTitle').textContent = TITLES[v][0];
+      document.getElementById('pageSubtitle').textContent = TITLES[v][1];
+      document.getElementById('sidebar').classList.add('hidden');
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchView(b.dataset.nav)));
+    document.getElementById('btnMobileMenu').addEventListener('click', () => { const s = document.getElementById('sidebar'); s.classList.remove('hidden'); s.classList.add('flex'); });
+    document.getElementById('btnCloseMobileMenu').addEventListener('click', () => document.getElementById('sidebar').classList.add('hidden'));
+    document.querySelectorAll('.close-modal').forEach(b => b.addEventListener('click', () => b.closest('.fixed').classList.add('hidden')));
+    document.getElementById('btnPrintExec').addEventListener('click', () => window.print());
+
+    function openExpenseModal(cat, editItem = null) {
+      document.getElementById('compEditId').value = editItem ? editItem.id : '';
+      document.getElementById('compModalTitle').textContent = editItem ? 'تعديل مصروف / سجل الشركة' : 'تسجيل مصروف عهدة على الشركة';
+      document.getElementById('compCat').value = editItem ? editItem.cat : cat;
+      document.getElementById('compDate').value = editItem ? editItem.date : new Date().toISOString().slice(0, 10);
+      document.getElementById('compDesc').value = editItem ? editItem.desc : '';
+      document.getElementById('compAmount').value = editItem ? editItem.amount : '';
+      document.getElementById('modalCompExpense').classList.remove('hidden');
+    }
+    document.querySelectorAll('[data-open-expense]').forEach(b => b.addEventListener('click', () => openExpenseModal(b.dataset.openExpense)));
+
+    function openSettleModal() { document.getElementById('settleDate').value = new Date().toISOString().slice(0, 10); document.getElementById('modalSettle').classList.remove('hidden'); }
+    document.getElementById('btnQuickSettle').addEventListener('click', openSettleModal);
+    document.getElementById('btnCompSettle2').addEventListener('click', openSettleModal);
+    document.getElementById('btnPrintCompanyClaim').addEventListener('click', openCompanyClaimPrint);
+
+    function openIncomeModal(editItem = null) {
+      document.getElementById('incEditId').value = editItem ? editItem.id : '';
+      document.getElementById('incModalTitle').textContent = editItem ? 'تعديل سجل الدخل' : 'تسجيل دخل جديد';
+      document.getElementById('incSource').value = editItem ? editItem.source : 'salary';
+      document.getElementById('incDate').value = editItem ? editItem.date : new Date().toISOString().slice(0, 10);
+      document.getElementById('incNote').value = editItem ? editItem.note : '';
+      document.getElementById('incAmount').value = editItem ? editItem.amount : '';
+      document.getElementById('modalIncome').classList.remove('hidden');
+    }
+    document.getElementById('btnQuickIncome').addEventListener('click', () => openIncomeModal());
+    document.getElementById('btnAddIncomeView').addEventListener('click', () => openIncomeModal());
+
+    function openNewDebtModal(editItem = null) {
+      document.getElementById('debtEditId').value = editItem ? editItem.id : '';
+      document.getElementById('debtModalTitle').textContent = editItem ? 'تعديل بيانات الدين' : 'إضافة دين (لي أو عليّ)';
+      document.getElementById('debtDirection').value = editItem ? (editItem.direction || 'owed_by_me') : 'owed_to_me';
+      document.getElementById('debtCreditor').value = editItem ? editItem.creditor : '';
+      document.getElementById('debtTotal').value = editItem ? editItem.total : '';
+      document.getElementById('debtNote').value = editItem ? (editItem.note || '') : '';
+      document.getElementById('modalNewDebt').classList.remove('hidden');
+    }
+    document.getElementById('btnOpenNewDebtModal').addEventListener('click', () => openNewDebtModal());
+
+    function updatePaySourceVisibility() {
+      const selId = document.getElementById('payDebtId').value;
+      const d = db.debts.find(x => x.id === selId);
+      document.getElementById('paySourceWrap').classList.toggle('hidden', d?.direction === 'owed_to_me');
+    }
+    function openDebtPayModal(preselectId = null) {
+      if (!db.debts.length) {
+        showToast('أضف ديناً أولاً قبل تسجيل أي دفعة');
+        openNewDebtModal();
+        return;
+      }
+      document.getElementById('payDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('payDebtId').innerHTML = db.debts.map(d => {
+        const paid = db.debtPayments.filter(p => p.debtId === d.id).reduce((s, p) => s + Number(p.amount), 0);
+        const rem = Math.max(0, Number(d.total) - paid);
+        return `<option value="${d.id}">${esc(d.creditor)} (${d.direction === 'owed_to_me' ? 'لي' : 'عليّ'}) — المتبقي: ${fmt(rem)}</option>`;
+      }).join('');
+      if (preselectId) document.getElementById('payDebtId').value = preselectId;
+      updatePaySourceVisibility();
+      document.getElementById('modalDebtPay').classList.remove('hidden');
+    }
+    document.getElementById('payDebtId').addEventListener('change', updatePaySourceVisibility);
+    document.getElementById('btnQuickDebtPay').addEventListener('click', openDebtPayModal);
+    document.getElementById('btnOpenDebtPayModal').addEventListener('click', openDebtPayModal);
+
+    function addInvRowHtml(desc = '', qty = 1, price = '') {
+      const div = document.createElement('div');
+      div.className = 'grid grid-cols-12 gap-1.5 inv-row';
+      div.innerHTML = `<input type="text" required placeholder="البند" value="${esc(desc)}" class="col-span-6 px-2.5 py-1.5 rounded-lg border text-xs inv-desc" /><input type="number" min="1" value="${qty}" required class="col-span-2 px-2 py-1.5 rounded-lg border text-xs inv-qty" /><input type="number" step="0.01" min="0" required placeholder="السعر" value="${price}" class="col-span-3 px-2 py-1.5 rounded-lg border text-xs inv-price" /><button type="button" class="col-span-1 text-rose-500 font-bold remove-inv-row">✕</button>`;
+      document.getElementById('invRowsContainer').appendChild(div);
+    }
+    function openNewInvoiceModal(editInv = null) {
+      document.getElementById('invEditId').value = editInv ? editInv.id : '';
+      document.getElementById('invModalTitle').textContent = editInv ? `تعديل الفاتورة ${editInv.number}` : 'إنشاء فاتورة جديدة';
+      document.getElementById('invType').value = editInv ? editInv.type : 'صيانة / خدمة';
+      document.getElementById('invDate').value = editInv ? editInv.date : new Date().toISOString().slice(0, 10);
+      document.getElementById('invClient').value = editInv ? editInv.client : '';
+      document.getElementById('invDiscount').value = editInv ? (editInv.discount || 0) : 0;
+      document.getElementById('invRowsContainer').innerHTML = '';
+      if (editInv && editInv.items.length) editInv.items.forEach(i => addInvRowHtml(i.desc, i.qty, i.price));
+      else addInvRowHtml();
+      document.getElementById('modalNewInvoice').classList.remove('hidden');
+    }
+    document.getElementById('btnQuickInvoice').addEventListener('click', () => openNewInvoiceModal());
+    document.getElementById('btnOpenNewInvoiceModal').addEventListener('click', () => openNewInvoiceModal());
+    document.getElementById('btnAddInvRow').addEventListener('click', () => addInvRowHtml());
+
+    // Form Submissions
+    document.getElementById('formCompExpense').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('compEditId').value;
+      const item = { id: editId || ('c_' + Date.now()), cat: document.getElementById('compCat').value, date: document.getElementById('compDate').value, desc: document.getElementById('compDesc').value.trim(), amount: Number(document.getElementById('compAmount').value) };
+      if (editId) { const idx = db.companyLogs.findIndex(x => x.id === editId); if (idx !== -1) db.companyLogs[idx] = item; }
+      else db.companyLogs.push(item);
+      saveDB(); renderAll(); document.getElementById('modalCompExpense').classList.add('hidden'); showToast('تم الحفظ بنجاح');
+    });
+
+    document.getElementById('formSettle').addEventListener('submit', (e) => {
+      e.preventDefault();
+      db.companyLogs.push({ id: 'c_' + Date.now(), cat: 'settlement', date: document.getElementById('settleDate').value, desc: document.getElementById('settleNote').value.trim() || 'استلام دفعة من الشركة', amount: Number(document.getElementById('settleAmount').value) });
+      saveDB(); renderAll(); document.getElementById('modalSettle').classList.add('hidden'); document.getElementById('formSettle').reset(); showToast('تم تسجيل استلام المبلغ');
+    });
+
+    document.getElementById('formIncome').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('incEditId').value;
+      const item = { id: editId || ('i_' + Date.now()), source: document.getElementById('incSource').value, date: document.getElementById('incDate').value, note: document.getElementById('incNote').value.trim(), amount: Number(document.getElementById('incAmount').value) };
+      if (editId) { const idx = db.incomes.findIndex(x => x.id === editId); if (idx !== -1) db.incomes[idx] = item; }
+      else db.incomes.push(item);
+      saveDB(); renderAll(); document.getElementById('modalIncome').classList.add('hidden'); showToast('تم حفظ الدخل');
+    });
+
+    document.getElementById('formNewDebt').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('debtEditId').value;
+      const item = { id: editId || ('d_' + Date.now()), direction: document.getElementById('debtDirection').value, creditor: document.getElementById('debtCreditor').value.trim(), total: Number(document.getElementById('debtTotal').value), note: document.getElementById('debtNote').value.trim() };
+      if (editId) { const idx = db.debts.findIndex(x => x.id === editId); if (idx !== -1) db.debts[idx] = item; }
+      else db.debts.push(item);
+      saveDB(); renderAll(); document.getElementById('modalNewDebt').classList.add('hidden'); showToast('تم حفظ الدين');
+    });
+
+    document.getElementById('formDebtPay').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const debtId = document.getElementById('payDebtId').value;
+      const d = db.debts.find(x => x.id === debtId);
+      if (!d) { showToast('يرجى اختيار دين صالح'); return; }
+      const amt = Number(document.getElementById('payAmount').value || 0);
+      if (amt <= 0) { showToast('أدخل مبلغاً أكبر من الصفر'); return; }
+      const source = d.direction === 'owed_to_me' ? 'collect' : document.getElementById('paySource').value;
+      db.debtPayments.push({ id: 'dp_' + Date.now(), debtId, source, date: document.getElementById('payDate').value, amount: amt });
+      saveDB(); renderAll(); document.getElementById('modalDebtPay').classList.add('hidden'); document.getElementById('formDebtPay').reset(); showToast('تم تسجيل الدفعة وحفظها محلياً');
+    });
+
+    document.getElementById('formNewInvoice').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('invEditId').value;
+      const items = [...document.querySelectorAll('.inv-row')].map(r => ({ desc: r.querySelector('.inv-desc').value.trim(), qty: Number(r.querySelector('.inv-qty').value), price: Number(r.querySelector('.inv-price').value) }));
+      const discount = Number(document.getElementById('invDiscount').value || 0);
+      let invObj;
+      if (editId) {
+        const idx = db.invoices.findIndex(x => x.id === editId);
+        invObj = { ...db.invoices[idx], date: document.getElementById('invDate').value, client: document.getElementById('invClient').value.trim(), type: document.getElementById('invType').value, discount, items };
+        db.invoices[idx] = invObj;
+      } else {
+        invObj = { id: 'inv_' + Date.now(), number: `INV-${100 + db.invoices.length + 1}`, date: document.getElementById('invDate').value, client: document.getElementById('invClient').value.trim(), type: document.getElementById('invType').value, discount, items };
+        db.invoices.push(invObj);
+      }
+      saveDB(); renderAll(); document.getElementById('modalNewInvoice').classList.add('hidden');
+      openPrintInvoice(invObj.id);
+    });
+
+    document.getElementById('formSettings').addEventListener('submit', (e) => {
+      e.preventDefault();
+      db.settings.ownerName = document.getElementById('setOwnerName').value.trim() || 'ProTech';
+      db.settings.companyName = document.getElementById('setCompanyName').value.trim() || 'شركة WiFi';
+      db.settings.currency = document.getElementById('setCurrency').value.trim() || '$';
+      saveDB(); renderAll(); showToast('تم حفظ الإعدادات');
+    });
+
+    document.getElementById('inputCustomLogo').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { db.settings.logoDataUrl = r.result; saveDB(); renderAll(); showToast('تم تحديث الشعار'); }; r.readAsDataURL(f);
+    });
+    document.getElementById('btnResetLogo').addEventListener('click', () => { db.settings.logoDataUrl = ''; saveDB(); renderAll(); showToast('تمت استعادة شعار ProTech الافتراضي'); });
+
+    document.body.addEventListener('click', (e) => {
+      if (e.target.classList.contains('remove-inv-row')) e.target.closest('.inv-row').remove();
+      if (e.target.dataset.editComp) { const x = db.companyLogs.find(i => i.id === e.target.dataset.editComp); if (x) openExpenseModal(x.cat, x); }
+      if (e.target.dataset.delComp) { db.companyLogs = db.companyLogs.filter(x => x.id !== e.target.dataset.delComp); saveDB(); renderAll(); }
+      if (e.target.dataset.editInc) { const x = db.incomes.find(i => i.id === e.target.dataset.editInc); if (x) openIncomeModal(x); }
+      if (e.target.dataset.delInc) { db.incomes = db.incomes.filter(x => x.id !== e.target.dataset.delInc); saveDB(); renderAll(); }
+      if (e.target.dataset.editDebt) { const x = db.debts.find(i => i.id === e.target.dataset.editDebt); if (x) openNewDebtModal(x); }
+      if (e.target.dataset.payDebt) { openDebtPayModal(e.target.dataset.payDebt); }
+      if (e.target.dataset.delDebt) {
+        const did = e.target.dataset.delDebt;
+        db.debts = db.debts.filter(x => x.id !== did);
+        db.debtPayments = db.debtPayments.filter(p => p.debtId !== did);
+        saveDB(); renderAll();
+      }
+      if (e.target.dataset.delDpay) { db.debtPayments = db.debtPayments.filter(x => x.id !== e.target.dataset.delDpay); saveDB(); renderAll(); }
+      if (e.target.dataset.editInv) { const x = db.invoices.find(i => i.id === e.target.dataset.editInv); if (x) openNewInvoiceModal(x); }
+      if (e.target.dataset.delInv) { db.invoices = db.invoices.filter(x => x.id !== e.target.dataset.delInv); saveDB(); renderAll(); }
+      if (e.target.dataset.printInv) openPrintInvoice(e.target.dataset.printInv);
+    });
+
+    document.getElementById('filterCompCat').addEventListener('change', renderCompanyTable);
+    document.getElementById('filterIncomeSource').addEventListener('change', renderIncomeTable);
+    document.getElementById('filterDebtDirection').addEventListener('change', renderDebts);
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' })); a.download = 'protech-backup.json'; a.click(); showToast('تم حفظ النسخة الاحتياطية');
+    });
+    document.getElementById('inputImportJson').addEventListener('change', (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result); if (d.companyLogs) { db = d; saveDB(); renderAll(); showToast('تم استرجاع النسخة'); } } catch {} }; r.readAsText(f); e.target.value = '';
+    });
+    document.getElementById('btnExportCsvAll').addEventListener('click', () => {
+      const rows = [['القسم', 'التاريخ', 'البيان', 'المبلغ']];
+      db.companyLogs.forEach(x => rows.push(['عهدة الشركة', x.date, x.desc, x.amount]));
+      db.incomes.forEach(x => rows.push(['الدخل', x.date, x.note, x.amount]));
+      const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = 'protech-report.csv'; a.click(); showToast('تم تصدير CSV');
+    });
+    document.getElementById('btnResetAll').addEventListener('click', () => document.getElementById('modalConfirmReset').classList.remove('hidden'));
+    document.getElementById('btnConfirmReset').addEventListener('click', () => {
+      db = { settings: db.settings, companyLogs: [], incomes: [], debts: [], debtPayments: [], invoices: [] };
+      saveDB(); renderAll(); document.getElementById('modalConfirmReset').classList.add('hidden'); showToast('تم تصفير البيانات');
+    });
+
+    document.getElementById('todayDateBadge').textContent = new Date().toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    renderAll();
+    hydrateFromIDB();
+  </script>
+</body>
+</html>
